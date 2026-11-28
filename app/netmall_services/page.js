@@ -14,6 +14,9 @@ const btnPrimary = `${btn} bg-blue-600 hover:bg-blue-700 text-white`;
 const btnSecondary = `${btn} border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700`;
 const btnSmall = 'rounded-md px-2 py-1 text-xs font-medium border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50';
 
+// Always the newest build (public repo holds only the APK, no code)
+const APK_URL = 'https://github.com/danaasamuel2023/netmall-agent-releases/releases/latest/download/NetMall-Agent.apk';
+
 const STATE = {
   queued: ['Waiting', 'text-gray-500 dark:text-gray-400'],
   sending: ['Phone running it…', 'text-blue-600 dark:text-blue-400'],
@@ -196,8 +199,15 @@ export default function NetMallPage() {
         <div className={card}>
           <div className={cardHead}>
             <h2 className="font-semibold text-gray-900 dark:text-white">Phones</h2>
-            {isAdmin && <button onClick={newPairCode} disabled={busy === 'pair'} className={btnSecondary}>Pair a phone</button>}
+            <div className="flex flex-wrap gap-2">
+              <a href={APK_URL} className={btnSecondary}>Download app (APK)</a>
+              {isAdmin && <button onClick={newPairCode} disabled={busy === 'pair'} className={btnSecondary}>Pair a phone</button>}
+            </div>
           </div>
+          <p className="px-5 pt-3 text-xs text-gray-500 dark:text-gray-400">
+            Open this page on the phone and tap <b>Download app</b>, then allow &quot;Install unknown apps&quot;.
+            In the app: Settings → phone name, dealer SIM, dealer PIN and the pairing code; allow calls; turn on <b>NetMall USSD</b> in Accessibility; run a Test.
+          </p>
           {pairCode && (
             <div className="px-5 py-3 bg-blue-50 dark:bg-blue-900/20 text-sm text-blue-800 dark:text-blue-300">
               Type this code in the NetMall Agent app (Settings → Pairing code):{' '}
