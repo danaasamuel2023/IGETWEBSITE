@@ -149,8 +149,8 @@ export default function ApiDocumentation() {
                     <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Parameters</h3>
                     <div className="border border-gray-100 dark:border-gray-700 rounded-lg px-4">
                       <ParamRow name="recipientNumber" type="string" desc="Phone number starting with 0. Example: 0201234567" />
-                      <ParamRow name="capacity" type="number" desc="Bundle size in GB. Values: 1, 2, 5, 10, 15, 20" />
-                      <ParamRow name="bundleType" type="string" desc="mtnup2u, mtn-fibre, mtn-justforu, AT-ishare, Telecel-5959" />
+                      <ParamRow name="capacity" type="number" desc="Bundle size in GB (1, 2, 5, 10, 15, 20). NetMall: 890 (MB)" />
+                      <ParamRow name="bundleType" type="string" desc="mtnup2u, mtn-fibre, mtn-justforu, netmall, AT-ishare, Telecel-5959" />
                       <ParamRow name="reference" type="string" desc="Your own order reference (max 50 chars). Auto-generated if not provided." required={false} />
                     </div>
                   </div>
@@ -235,6 +235,7 @@ export default function ApiDocumentation() {
                       { type: 'mtnup2u', network: 'MTN', desc: 'MTN Up2U bundles', color: 'bg-yellow-400 text-black' },
                       { type: 'mtn-justforu', network: 'MTN', desc: 'MTN Just For U bundles', color: 'bg-yellow-400 text-black' },
                       { type: 'mtn-fibre', network: 'MTN', desc: 'MTN Fibre bundles', color: 'bg-yellow-400 text-black' },
+                      { type: 'netmall', network: 'MTN', desc: 'NetMall 890MB, 3 days (capacity 890). Numbers MTN does not offer it to are refunded automatically', color: 'bg-yellow-400 text-black' },
                       { type: 'AT-ishare', network: 'AT', desc: 'AirtelTigo iShare bundles', color: 'bg-[#0066B3] text-white' },
                       { type: 'Telecel-5959', network: 'TC', desc: 'Telecel enterprise bundles', color: 'bg-red-500 text-white' },
                     ].map((b) => (
