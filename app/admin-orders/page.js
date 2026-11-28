@@ -121,6 +121,7 @@ export default function OrdersManagement() {
     const networkMap = {
       'mtnup2u': 'MTN',
       'mtn-justforu': 'MTN',
+      'netmall': 'MTN',
       'AT-ishare': 'AirtelTigo',
       'Telecel-5959': 'Telecel',
       'AfA-registration': 'AfA'
@@ -1046,6 +1047,7 @@ export default function OrdersManagement() {
                 <option value="">All Types</option>
                 <option value="mtnup2u">MTN Up2U</option>
                 <option value="mtn-justforu">MTN JustForU</option>
+                <option value="netmall">NetMall</option>
                 <option value="AT-ishare">AT iShare</option>
                 <option value="Telecel-5959">Telecel 5959</option>
                 <option value="AfA-registration">AfA Registration</option>

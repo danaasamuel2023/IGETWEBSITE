@@ -30,6 +30,7 @@ const BundleManagement = () => {
     'AT-ishare',
     'Telecel-5959',
     'AfA-registration',
+    'netmall',
   ];
 
   const userRoles = [

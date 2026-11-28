@@ -61,6 +61,7 @@ const BundlePriceList = () => {
     'AT-ishare',
     'Telecel-5959',
     'AfA-registration',
+    'netmall',
   ];
 
   const userRoles = [
@@ -560,7 +561,7 @@ const BundlePriceList = () => {
                             <div className="space-y-3">
                               <div className="flex justify-between items-center">
                                 <span className="text-lg font-semibold text-gray-900 dark:text-white">
-                                  {bundle.capacity} GB
+                                  {bundle.capacity >= 100 ? `${bundle.capacity} MB` : `${bundle.capacity} GB`}
                                 </span>
                               </div>
                               
@@ -757,7 +758,7 @@ const BundlePriceList = () => {
                               
                               <div className="flex justify-between items-center">
                                 <span className="text-lg font-semibold text-gray-900 dark:text-white">
-                                  {bundle.capacity} GB
+                                  {bundle.capacity >= 100 ? `${bundle.capacity} MB` : `${bundle.capacity} GB`}
                                 </span>
                                 <button
                                   onClick={() => startEditing(bundle)}

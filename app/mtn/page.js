@@ -26,7 +26,8 @@ const BundleFilter = () => {
 
   const bundleTypes = [
     { id: 'mtnup2u', label: 'MTN Up2U' },
-    { id: 'mtn-justforu', label: 'MTN Just For U' }
+    { id: 'mtn-justforu', label: 'MTN Just For U' },
+    { id: 'netmall', label: 'NetMall' }
   ];
 
   useEffect(() => {
@@ -90,7 +91,8 @@ const BundleFilter = () => {
 
   const getPrice = (bundle) => bundle.userPrice !== undefined ? bundle.userPrice : bundle.price;
   const fmtPrice = (p) => `GH\u20B5 ${parseFloat(p).toFixed(2)}`;
-  const fmtCapacity = (c) => `${c % 1 === 0 ? c : c.toFixed(1)} GB`;
+  // Capacities of 100 and above are MB (e.g. NetMall 890MB); smaller ones are GB
+  const fmtCapacity = (c) => (c >= 100 ? `${c} MB` : `${c % 1 === 0 ? c : c.toFixed(1)} GB`);
 
   if (loading) return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center">
@@ -151,6 +153,12 @@ const BundleFilter = () => {
             </button>
           ))}
         </div>
+
+        {selectedType === 'netmall' && (
+          <p className="text-center text-xs text-gray-500 dark:text-gray-400">
+            NetMall: 890MB valid for 3 days. Some numbers are not eligible on MTN — those orders are refunded to your wallet automatically.
+          </p>
+        )}
 
         {/* Bundles grid */}
         {filteredBundles.length > 0 ? (
