@@ -199,6 +199,7 @@ export default function ApiDocumentation() {
                       { status: 'processing', desc: 'Being processed by the network provider', color: 'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400' },
                       { status: 'completed', desc: 'Bundle successfully delivered to recipient', color: 'bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-400' },
                       { status: 'failed', desc: 'Could not be completed. Check failureReason for details', color: 'bg-red-50 text-red-700 dark:bg-red-900/30 dark:text-red-400' },
+                      { status: 'refunded', desc: 'Not delivered and the amount was returned to your iGet wallet. Check failureReason (e.g. NetMall not offered to that number)', color: 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300' },
                     ].map((s) => (
                       <div key={s.status} className="flex items-start gap-3 px-5 py-3">
                         <StatusBadge status={s.status} color={s.color} />
@@ -222,6 +223,32 @@ export default function ApiDocumentation() {
     "capacity": 1,
     "bundleType": "mtnup2u"
   }'`} />
+                  </div>
+                </div>
+
+                {/* NetMall */}
+                <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 overflow-hidden">
+                  <div className="px-5 py-4 border-b border-gray-100 dark:border-gray-700">
+                    <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">NetMall (MTN 890MB, 3 days)</h3>
+                  </div>
+                  <div className="p-5 space-y-4">
+                    <CodeBlock id="curl-netmall" code={`curl -X POST ${BASE_URL}/api/developer/orders/place \\
+  -H "Content-Type: application/json" \\
+  -H "X-API-Key: your_api_key_here" \\
+  -d '{
+    "recipientNumber": "0241234567",
+    "capacity": 890,
+    "bundleType": "netmall",
+    "reference": "MYREF-001"
+  }'`} />
+                    <ul className="list-disc pl-5 space-y-1.5 text-sm text-gray-600 dark:text-gray-300">
+                      <li><code className="font-mono text-xs">capacity</code> is <b>890</b> (megabytes) and <code className="font-mono text-xs">bundleType</code> is <b>netmall</b>. MTN numbers only.</li>
+                      <li>You pay your account&apos;s NetMall price from your wallet when the order is placed. The order starts as <b>pending</b>.</li>
+                      <li>Delivered orders become <b>completed</b>, usually within a few minutes.</li>
+                      <li>MTN does not offer NetMall to every number. If it is not available for the number, the order becomes <b>refunded</b> and the full amount goes back to your wallet automatically. <code className="font-mono text-xs">failureReason</code> says why.</li>
+                      <li>Get the result from your webhook (<code className="font-mono text-xs">order.status_updated</code>) or by polling <code className="font-mono text-xs">GET /api/developer/orders/reference/:reference</code>.</li>
+                      <li><code className="font-mono text-xs">GET /api/developer/packages?network=MTN</code> shows NetMall&apos;s stock and your price.</li>
+                    </ul>
                   </div>
                 </div>
 
